@@ -15,14 +15,25 @@ class Base(DeclarativeBase):
     """Base class for all ORM models."""
 
 
+def _normalize_database_url(url: str) -> str:
+    """Normalize Postgres schemes (e.g., Supabase URIs) for SQLAlchemy + psycopg2."""
+    if url.startswith("postgres://"):
+        return "postgresql+psycopg2://" + url[len("postgres://") :]
+    if url.startswith("postgresql://"):
+        return "postgresql+psycopg2://" + url[len("postgresql://") :]
+    return url
+
+
 @lru_cache(maxsize=1)
 def get_engine() -> Engine:
     settings = get_settings()
-    url = settings.database_url
+    url = _normalize_database_url(settings.database_url)
     kwargs: dict = {"pool_pre_ping": True}
 
     if url.startswith("sqlite"):
         kwargs["connect_args"] = {"check_same_thread": False}
+    elif ("supabase.co" in url or "supabase.com" in url) and "sslmode=" not in url:
+        kwargs["connect_args"] = {"sslmode": "require"}
 
     engine = create_engine(url, **kwargs)
 

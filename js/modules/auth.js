@@ -80,10 +80,19 @@
         err.status = 500;
         throw err;
       }
+      var ttlMs = res.expires_in
+        ? Number(res.expires_in) * 1000
+        : (credentials.rememberMe ? window.AttendFlowConfig.REMEMBER_SESSION_DURATION_MS : window.AttendFlowConfig.SESSION_DURATION_MS);
+      var roleMeta = getRoleMeta(res.user.role);
+      var normalizedUser = Object.assign({}, res.user, {
+        id: res.user.student_id || res.user.teacher_code || res.user.id,
+        roleTitle: res.user.roleTitle || roleMeta.roleTitle,
+        home: res.user.home || roleMeta.home
+      });
       var session = {
-        user: res.user,
+        user: normalizedUser,
         accessToken: res.access_token || null,
-        expiresAt: res.expires_at || (Date.now() + window.AttendFlowConfig.SESSION_DURATION_MS),
+        expiresAt: res.expires_at || (Date.now() + ttlMs),
         rememberMe: Boolean(credentials.rememberMe),
         mockMode: Boolean(res.mockMode)
       };

@@ -14,21 +14,21 @@
     MIN_ATTENDANCE_THRESHOLD: 75,
 
     /**
-     * Flask REST API Base URL (e.g. 'http://localhost:5000/api/v1' or '/api/v1').
+     * FastAPI REST API Base URL (e.g. 'http://127.0.0.1:8000/api/v1' or '/api/v1').
      * Can be overridden before this script loads via `window.ATTENDFLOW_API_BASE_URL`.
      */
-    API_BASE_URL: window.ATTENDFLOW_API_BASE_URL || '/api/v1',
+    API_BASE_URL: window.ATTENDFLOW_API_BASE_URL || 'http://127.0.0.1:8000/api/v1',
 
     /**
      * Development Mock Data Adapter toggle.
      * - true:  Uses clearly separated client-side mock data (no backend required).
-     * - false: Sends real Fetch API requests to the Flask + PostgreSQL backend.
+     * - false: Sends real Fetch API requests to the FastAPI + Supabase PostgreSQL backend.
      *
      * Can be overridden before this script loads via `window.ATTENDFLOW_USE_MOCK_API`.
      */
     USE_MOCK_API: typeof window.ATTENDFLOW_USE_MOCK_API === 'boolean'
       ? window.ATTENDFLOW_USE_MOCK_API
-      : true,
+      : false,
 
     /** Request timeout in milliseconds */
     REQUEST_TIMEOUT_MS: 12000,

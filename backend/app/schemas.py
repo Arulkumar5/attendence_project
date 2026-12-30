@@ -42,6 +42,15 @@ class TokenResponse(BaseModel):
 # ---------------------------------------------------------------------------
 # Teachers & Classes
 # ---------------------------------------------------------------------------
+class TeacherCreate(BaseModel):
+    teacher_code: str = Field(min_length=2, max_length=50)
+    name: str = Field(min_length=2, max_length=150)
+    title: str = Field(default="Assistant Professor", min_length=2, max_length=100)
+    department: str = Field(min_length=2, max_length=100)
+    email: EmailStr
+    office: Optional[str] = Field(default="TBD", max_length=100)
+
+
 class TeacherOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
