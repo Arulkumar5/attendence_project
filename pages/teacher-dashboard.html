@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Teacher Attendance — AttendFlow</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d4ed8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l4.2 4.2L15.5 7.5'/%3E%3Cpath d='M13 14l2.5 2.5L20 11' opacity='0.65'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -18,21 +19,21 @@
         <div style="position:absolute;right:0;top:0;bottom:0;width:240px;background:linear-gradient(90deg,transparent,rgba(239,246,255,0.8));pointer-events:none"></div>
         <div class="profile-banner-inner">
           <div class="profile-identity">
-            <div class="avatar avatar-xl avatar-hero">ER</div>
+            <div class="avatar avatar-xl avatar-hero" id="teacher-profile-avatar">ER</div>
             <div style="min-width:0">
               <div class="flex flex-wrap items-center gap-2">
-                <h2 class="font-display" style="font-size:20px;font-weight:700;color:var(--slate-900)">Dr. Elena Rostova</h2>
-                <span class="badge badge-royal badge-sm">FAC-1042</span>
+                <h2 class="font-display" id="teacher-profile-name" style="font-size:20px;font-weight:700;color:var(--slate-900)">Dr. Elena Rostova</h2>
+                <span class="badge badge-royal badge-sm" id="teacher-profile-id">FAC-1042</span>
               </div>
-              <p style="font-size:13px;color:var(--slate-600);margin-top:2px">Associate Professor · Computer Science</p>
+              <p id="teacher-profile-role" style="font-size:13px;color:var(--slate-600);margin-top:2px">Associate Professor · Computer Science</p>
               <div class="profile-meta-row">
                 <span class="profile-meta-item">
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
-                  Block C · Room 314
+                  <span id="teacher-profile-office">Block C · Room 314</span>
                 </span>
                 <span class="profile-meta-item">
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                  elena.rostova@attendflow.edu
+                  <span id="teacher-profile-email">elena.rostova@attendflow.edu</span>
                 </span>
               </div>
             </div>
@@ -41,7 +42,7 @@
           <div class="teacher-kpi-strip">
             <div class="mini-metric">
               <p class="mini-metric-label">Classes Today</p>
-              <p class="mini-metric-val">4</p>
+              <p class="mini-metric-val" id="teacher-classes-metric">4</p>
             </div>
             <div class="mini-metric emerald">
               <p class="mini-metric-label">Submitted</p>
@@ -49,7 +50,7 @@
             </div>
             <div class="mini-metric royal">
               <p class="mini-metric-label">Avg. Rate</p>
-              <p class="mini-metric-val">91.4%</p>
+              <p class="mini-metric-val" id="teacher-avg-metric">91.4%</p>
             </div>
           </div>
         </div>
@@ -136,7 +137,7 @@
           </div>
         </div>
 
-        <div class="table-wrap">
+        <div class="table-wrap" role="region" aria-label="Class attendance roster" tabindex="0">
           <table class="data-table" style="min-width:780px">
             <thead>
               <tr>
@@ -159,6 +160,32 @@
           <button type="button" id="submit-attendance-btn" class="btn btn-primary btn-lg">Submit Attendance</button>
         </div>
       </section>
+      <!-- Attendance History -->
+      <section class="card card-none">
+        <div class="table-toolbar">
+          <div class="table-toolbar-row">
+            <div>
+              <h3 class="card-title">Submitted Attendance History</h3>
+              <p class="card-subtitle">Review recently saved sessions or reload one to update records</p>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrap" role="region" aria-label="Submitted attendance history" tabindex="0">
+          <table class="data-table" style="min-width:660px">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Class</th>
+                <th>Present</th>
+                <th>Absent</th>
+                <th>Leave</th>
+                <th style="text-align:right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="teacher-history-body"></tbody>
+          </table>
+        </div>
+      </section>
     </div>
 
     <!-- Confirmation Modal -->
@@ -167,7 +194,7 @@
       <div class="modal-dialog" style="max-width:420px">
         <div class="modal-head">
           <div>
-            <h2 class="modal-title">Confirm attendance submission</h2>
+            <h2 class="modal-title" id="confirm-modal-title">Confirm attendance submission</h2>
             <p class="modal-subtitle" id="confirm-modal-subtitle"></p>
           </div>
           <button type="button" class="icon-btn icon-btn-ghost" data-modal-close aria-label="Close modal">
@@ -191,9 +218,20 @@
       </div>
     </div>
 
+    <script src="../js/config.js"></script>
     <script src="../js/icons.js"></script>
     <script src="../js/data.js"></script>
-    <script src="../js/app.js"></script>
-    <script src="../js/script.js"></script>
+    <script src="../js/modules/utils.js"></script>
+    <script src="../js/modules/notifications.js"></script>
+    <script src="../js/modules/validation.js"></script>
+    <script src="../js/modules/storage.js"></script>
+    <script src="../js/modules/components.js"></script>
+    <script src="../js/modules/mock-adapter.js"></script>
+    <script src="../js/modules/api.js"></script>
+    <script src="../js/modules/auth.js"></script>
+    <script src="../js/modules/attendance.js"></script>
+    <script src="../js/modules/shell.js"></script>
+    <script src="../js/modules/pages/teacher.js"></script>
+    <script src="../js/main.js"></script>
   </body>
 </html>

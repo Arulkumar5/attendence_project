@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Admin Dashboard — AttendFlow</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d4ed8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l4.2 4.2L15.5 7.5'/%3E%3Cpath d='M13 14l2.5 2.5L20 11' opacity='0.65'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -17,10 +18,10 @@
       <section class="hero-banner">
         <div class="hero-banner-grid bg-blueprint-grid"></div>
         <div class="hero-banner-content">
-          <span class="hero-pill" id="admin-hero-rate">Campus Attendance Rate: 89.4%</span>
-          <h2 class="hero-title">Good evening, Sarah Jenkins</h2>
+          <span class="hero-pill" id="admin-hero-rate">Campus Attendance Rate: —</span>
+          <h2 class="hero-title" id="admin-greeting-title">Welcome back</h2>
           <p class="hero-desc">
-            138 of 142 scheduled sessions logged today. <strong id="admin-hero-risk">3</strong> students in the monitored directory are currently below the 75% threshold.
+            <strong id="admin-hero-sessions">—</strong> of <strong id="admin-hero-scheduled">—</strong> scheduled sessions logged today. <strong id="admin-hero-risk">—</strong> students in the monitored directory are currently below the 75% threshold.
           </p>
         </div>
         <div class="hero-actions">
@@ -45,18 +46,20 @@
           </div>
         </article>
 
-        <article class="card card-interactive stat-card">
-          <div class="stat-card-top">
-            <div class="stat-icon indigo">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <article class="card card-interactive stat-card" style="padding:0">
+          <button type="button" id="open-teachers-modal-btn" class="stat-card-btn" aria-label="View and manage teachers directory">
+            <div class="stat-card-top">
+              <div class="stat-icon indigo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <span class="stat-delta neutral">Manage</span>
             </div>
-            <span class="stat-delta neutral">+3 this sem</span>
-          </div>
-          <div>
-            <p class="stat-label">Total Teachers</p>
-            <p class="stat-value">142</p>
-            <p class="stat-subtext">138 active today · 4 on planned leave</p>
-          </div>
+            <div>
+              <p class="stat-label">Total Teachers</p>
+              <p class="stat-value" id="kpi-total-teachers">142</p>
+              <p class="stat-subtext" id="kpi-teachers-sub">138 active today · 4 on planned leave</p>
+            </div>
+          </button>
         </article>
 
         <article class="card card-interactive stat-card">
@@ -83,7 +86,7 @@
           <div>
             <p class="stat-label">Absent Today</p>
             <p class="stat-value" id="kpi-absent-today">262</p>
-            <p class="stat-subtext">52 approved leaves · 210 unexcused</p>
+            <p class="stat-subtext" id="kpi-absent-sub">52 approved leaves · 210 unexcused</p>
           </div>
         </article>
       </section>
@@ -169,7 +172,7 @@
               <h3 class="card-title">By Department</h3>
               <p class="card-subtitle">Semester-to-date average</p>
             </div>
-            <span class="badge badge-royal badge-sm">6 Depts</span>
+            <span class="badge badge-royal badge-sm" id="dept-count-badge">6 Depts</span>
           </div>
           <div id="dept-breakdown-list" class="flex flex-col gap-4" style="flex:1"></div>
           <a href="student-management.html" class="btn btn-soft btn-sm btn-block">View All Student Records</a>
@@ -189,9 +192,67 @@
       </section>
     </div>
 
+    <!-- Faculty / Teacher Directory Modal -->
+    <div id="teachers-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Faculty directory">
+      <div class="modal-backdrop" data-modal-close></div>
+      <div class="modal-dialog" style="max-width:600px">
+        <div class="modal-head">
+          <div>
+            <h2 class="modal-title">Teachers Directory</h2>
+            <p class="modal-subtitle">Review active faculty and add new teaching accounts</p>
+          </div>
+          <button type="button" class="icon-btn icon-btn-ghost" data-modal-close aria-label="Close modal">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <div class="modal-body flex flex-col gap-4">
+          <div class="input-wrap">
+            <span class="input-icon-left">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </span>
+            <input id="teacher-dir-search" type="search" class="input compact has-left" placeholder="Search faculty by name, ID, or department..." aria-label="Search teachers" />
+          </div>
+          <div id="teacher-dir-list" style="max-height:240px;overflow-y:auto;border:1px solid var(--slate-200);border-radius:12px;padding:4px 8px"></div>
+          <form id="add-teacher-form" class="flex flex-col gap-3" style="padding-top:14px;border-top:1px solid var(--slate-200)" novalidate>
+            <p style="font-size:12.5px;font-weight:700;color:var(--slate-900)">Quick Add Faculty</p>
+            <div class="grid-2" style="gap:10px">
+              <input id="new-teacher-id" type="text" class="input compact" placeholder="FAC-1080" aria-label="Faculty ID" required />
+              <input id="new-teacher-name" type="text" class="input compact" placeholder="Full Name" aria-label="Faculty name" required />
+              <input id="new-teacher-email" type="email" class="input compact" placeholder="faculty@attendflow.edu" aria-label="Faculty email" required />
+              <select id="new-teacher-dept" class="input compact" aria-label="Faculty department">
+                <option value="Computer Science">Computer Science</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Mechanical">Mechanical</option>
+                <option value="Civil">Civil</option>
+                <option value="Data Science">Data Science</option>
+                <option value="Information Tech">Information Tech</option>
+              </select>
+            </div>
+            <p id="add-teacher-error" class="field-error hidden" role="alert"></p>
+            <div class="flex justify-end">
+              <button type="submit" class="btn btn-primary btn-sm">+ Add Faculty</button>
+            </div>
+          </form>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-secondary btn-md" data-modal-close>Close</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../js/config.js"></script>
     <script src="../js/icons.js"></script>
     <script src="../js/data.js"></script>
-    <script src="../js/app.js"></script>
-    <script src="../js/script.js"></script>
+    <script src="../js/modules/utils.js"></script>
+    <script src="../js/modules/notifications.js"></script>
+    <script src="../js/modules/validation.js"></script>
+    <script src="../js/modules/storage.js"></script>
+    <script src="../js/modules/components.js"></script>
+    <script src="../js/modules/mock-adapter.js"></script>
+    <script src="../js/modules/api.js"></script>
+    <script src="../js/modules/auth.js"></script>
+    <script src="../js/modules/shell.js"></script>
+    <script src="../js/modules/pages/admin.js"></script>
+    <script src="../js/main.js"></script>
   </body>
 </html>

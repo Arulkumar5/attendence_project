@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Student Management — AttendFlow</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d4ed8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l4.2 4.2L15.5 7.5'/%3E%3Cpath d='M13 14l2.5 2.5L20 11' opacity='0.65'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -141,7 +142,7 @@
             <p style="font-size:12px;color:var(--slate-600)">Tip: Try submitting a duplicate ID or empty name to see meaningful inline error states.</p>
             <div class="flex items-center gap-2">
               <button type="button" id="reset-form-btn" class="btn btn-secondary btn-md">Reset Form</button>
-              <button type="submit" class="btn btn-primary btn-md">+ Add Student Record</button>
+              <button type="submit" id="add-student-submit-btn" class="btn btn-primary btn-md">+ Add Student Record</button>
             </div>
           </div>
         </form>
@@ -217,7 +218,7 @@
           </div>
         </div>
 
-        <div class="table-wrap">
+        <div class="table-wrap" role="region" aria-label="Student records table" tabindex="0">
           <table class="data-table" style="min-width:780px">
             <thead>
               <tr>
@@ -233,7 +234,109 @@
             <tbody id="student-records-body"></tbody>
           </table>
         </div>
+        <div id="student-pagination-bar" class="table-footer-bar hidden"></div>
       </section>
+    </div>
+
+    <!-- Edit Student Modal -->
+    <div id="edit-student-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Edit Student">
+      <div class="modal-backdrop" data-modal-close></div>
+      <div class="modal-dialog" style="max-width:480px">
+        <div class="modal-head">
+          <div>
+            <h2 class="modal-title">Edit Student Record</h2>
+            <p class="modal-subtitle">ID: <span id="edit-student-id-display" class="font-mono"></span></p>
+          </div>
+          <button type="button" class="icon-btn icon-btn-ghost" data-modal-close aria-label="Close modal">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <form id="edit-student-form" novalidate>
+          <div class="modal-body flex flex-col gap-3">
+            <div class="field">
+              <label class="field-label" for="edit-student-name">Full Name<span class="req">*</span></label>
+              <input id="edit-student-name" type="text" class="input compact" required />
+            </div>
+            <div class="grid-2" style="gap:10px">
+              <div class="field">
+                <label class="field-label" for="edit-student-email">Email</label>
+                <input id="edit-student-email" type="email" class="input compact" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="edit-student-roll">Roll No.</label>
+                <input id="edit-student-roll" type="text" class="input compact" />
+              </div>
+            </div>
+            <div class="grid-2" style="gap:10px">
+              <div class="field">
+                <label class="field-label" for="edit-student-dept">Department</label>
+                <select id="edit-student-dept" class="input compact">
+                  <option value="Computer Science">Computer Science</option>
+                  <option value="Electronics">Electronics</option>
+                  <option value="Mechanical">Mechanical</option>
+                  <option value="Civil">Civil</option>
+                  <option value="Data Science">Data Science</option>
+                  <option value="Information Tech">Information Tech</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="edit-student-year">Year</label>
+                <select id="edit-student-year" class="input compact">
+                  <option value="1st Year">1st Year</option>
+                  <option value="2nd Year">2nd Year</option>
+                  <option value="3rd Year">3rd Year</option>
+                  <option value="4th Year">4th Year</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-2" style="gap:10px">
+              <div class="field">
+                <label class="field-label" for="edit-student-status">Status</label>
+                <select id="edit-student-status" class="input compact">
+                  <option value="Active">Active</option>
+                  <option value="At Risk">At Risk</option>
+                  <option value="On Leave">On Leave</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="edit-student-mentor">Mentor</label>
+                <input id="edit-student-mentor" type="text" class="input compact" />
+              </div>
+            </div>
+            <p id="edit-form-error" class="field-error hidden" role="alert"></p>
+          </div>
+          <div class="modal-foot">
+            <button type="button" class="btn btn-secondary btn-md" data-modal-close>Cancel</button>
+            <button type="submit" id="edit-save-btn" class="btn btn-primary btn-md">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Delete Student Confirmation Modal -->
+    <div id="delete-student-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Confirm delete student">
+      <div class="modal-backdrop" data-modal-close></div>
+      <div class="modal-dialog" style="max-width:420px">
+        <div class="modal-head">
+          <div>
+            <h2 class="modal-title">Remove student record?</h2>
+            <p class="modal-subtitle" id="delete-student-id"></p>
+          </div>
+          <button type="button" class="icon-btn icon-btn-ghost" data-modal-close aria-label="Close modal">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="alert alert-error">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            <p>You are about to remove <strong id="delete-student-name"></strong> from the directory. In production, this will call <code>DELETE /api/v1/students/&lt;id&gt;</code>.</p>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-secondary btn-md" data-modal-close>Cancel</button>
+          <button type="button" id="confirm-delete-btn" class="btn btn-danger btn-md">Delete Record</button>
+        </div>
+      </div>
     </div>
 
     <!-- Inspect Student Modal -->
@@ -256,9 +359,20 @@
       </div>
     </div>
 
+    <script src="../js/config.js"></script>
     <script src="../js/icons.js"></script>
     <script src="../js/data.js"></script>
-    <script src="../js/app.js"></script>
-    <script src="../js/script.js"></script>
+    <script src="../js/modules/utils.js"></script>
+    <script src="../js/modules/notifications.js"></script>
+    <script src="../js/modules/validation.js"></script>
+    <script src="../js/modules/storage.js"></script>
+    <script src="../js/modules/components.js"></script>
+    <script src="../js/modules/mock-adapter.js"></script>
+    <script src="../js/modules/api.js"></script>
+    <script src="../js/modules/auth.js"></script>
+    <script src="../js/modules/students.js"></script>
+    <script src="../js/modules/shell.js"></script>
+    <script src="../js/modules/pages/student-management.js"></script>
+    <script src="../js/main.js"></script>
   </body>
 </html>
