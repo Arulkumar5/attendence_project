@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Management — AttendFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body data-page="student-management">
+    <div id="app-shell-mount"></div>
+
+    <div id="page-content" class="hidden flex flex-col gap-5">
+      <!-- Summary KPIs -->
+      <section class="kpi-grid-3" aria-label="Directory summary metrics">
+        <article class="card card-interactive stat-card">
+          <div class="stat-card-top">
+            <div class="stat-icon royal">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <span class="stat-delta positive" id="dir-kpi-active">13 Active</span>
+          </div>
+          <div>
+            <p class="stat-label">Enrolled Records</p>
+            <p class="stat-value" id="dir-kpi-total">16</p>
+          </div>
+        </article>
+
+        <article class="card card-interactive stat-card">
+          <div class="stat-card-top">
+            <div class="stat-icon emerald">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
+            </div>
+            <span class="stat-delta neutral">Min 75%</span>
+          </div>
+          <div>
+            <p class="stat-label">Directory Avg. Rate</p>
+            <p class="stat-value" id="dir-kpi-avg">86.6%</p>
+          </div>
+        </article>
+
+        <article class="card card-interactive stat-card">
+          <div class="stat-card-top">
+            <div class="stat-icon rose">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            </div>
+            <span class="stat-delta negative" id="dir-kpi-risk-delta">Needs review</span>
+          </div>
+          <div>
+            <p class="stat-label">Below 75% Threshold</p>
+            <p class="stat-value" id="dir-kpi-risk">3</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Add Student Form -->
+      <section class="card card-lg">
+        <div class="card-header">
+          <div class="card-header-info">
+            <h3 class="card-title">Add New Student</h3>
+            <p class="card-subtitle">Register a student record into the demo directory (connect to Flask POST /api/v1/students later)</p>
+          </div>
+          <span class="badge badge-royal badge-sm">Instant Validation</span>
+        </div>
+
+        <form id="add-student-form" class="flex flex-col gap-4" style="margin-top:20px" novalidate>
+          <div class="add-form-grid">
+            <div class="field">
+              <label class="field-label" for="add-student-id">Student ID<span class="req">*</span></label>
+              <div class="input-wrap">
+                <span class="input-icon-left">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></svg>
+                </span>
+                <input id="add-student-id" type="text" class="input has-left" placeholder="STU-2026-017" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="add-student-name">Student Name<span class="req">*</span></label>
+              <input id="add-student-name" type="text" class="input" placeholder="e.g. Riya Nair" required />
+            </div>
+
+            <div class="field">
+              <span class="field-label">Department<span class="req">*</span></span>
+              <div id="select-add-dept" class="custom-select" data-value="Computer Science">
+                <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Department">
+                  <span class="select-trigger-label"><span class="select-value truncate">Computer Science</span></span>
+                  <svg class="select-chevron" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <ul class="select-menu" role="listbox">
+                  <li><button type="button" class="select-option selected" data-value="Computer Science" role="option" aria-selected="true"><span>Computer Science</span><span class="select-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button></li>
+                  <li><button type="button" class="select-option" data-value="Electronics" role="option" aria-selected="false"><span>Electronics</span><span class="select-check"></span></button></li>
+                  <li><button type="button" class="select-option" data-value="Mechanical" role="option" aria-selected="false"><span>Mechanical</span><span class="select-check"></span></button></li>
+                  <li><button type="button" class="select-option" data-value="Civil" role="option" aria-selected="false"><span>Civil</span><span class="select-check"></span></button></li>
+                  <li><button type="button" class="select-option" data-value="Data Science" role="option" aria-selected="false"><span>Data Science</span><span class="select-check"></span></button></li>
+                  <li><button type="button" class="select-option" data-value="Information Tech" role="option" aria-selected="false"><span>Information Tech</span><span class="select-check"></span></button></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label">Year<span class="req">*</span></span>
+              <div id="select-add-year" class="custom-select" data-value="1st Year">
+                <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Year">
+                  <span class="select-trigger-label"><span class="select-value truncate">1st Year</span></span>
+                  <svg class="select-chevron" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <ul class="select-menu" role="listbox">
+                  <li><button type="button" class="select-option selected" data-value="1st Year" role="option" aria-selected="true"><span>1st Year</span><span class="select-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button></li>
+                  <li><button type="button" class="select-option" data-value="2nd Year" role="option" aria-selected="false"><span>2nd Year</span><span class="select-check"></span></button></li>
+                  <li><button type="button" class="select-option" data-value="3rd Year" role="option" aria-selected="false"><span>3rd Year</span><span class="select-check"></span></button></li>
+                  <li><button type="button" class="select-option" data-value="4th Year" role="option" aria-selected="false"><span>4th Year</span><span class="select-check"></span></button></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="add-student-email">Email (Optional)</label>
+              <div class="input-wrap">
+                <span class="input-icon-left">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </span>
+                <input id="add-student-email" type="email" class="input has-left" placeholder="auto-generated" />
+              </div>
+            </div>
+          </div>
+
+          <div id="add-form-error" class="alert alert-error hidden" role="alert">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            <span id="add-form-error-text"></span>
+          </div>
+
+          <div id="add-form-success" class="alert alert-success hidden" role="status">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            <span id="add-form-success-text"></span>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <p style="font-size:12px;color:var(--slate-600)">Tip: Try submitting a duplicate ID or empty name to see meaningful inline error states.</p>
+            <div class="flex items-center gap-2">
+              <button type="button" id="reset-form-btn" class="btn btn-secondary btn-md">Reset Form</button>
+              <button type="submit" class="btn btn-primary btn-md">+ Add Student Record</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Search, Filters & Student Records Table -->
+      <section class="card card-none">
+        <div class="table-toolbar">
+          <div class="table-toolbar-row">
+            <div>
+              <h3 class="card-title">Student Records</h3>
+              <p class="card-subtitle" id="dir-showing-text">Showing 16 of 16 students</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="clear-filters-btn" class="btn btn-ghost btn-sm hidden">Clear Filters</button>
+              <button type="button" id="export-csv-btn" class="btn btn-secondary btn-sm">Export CSV</button>
+            </div>
+          </div>
+
+          <div class="filter-grid">
+            <div class="input-wrap">
+              <span class="input-icon-left">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </span>
+              <input id="dir-search-input" type="search" class="input compact has-left" placeholder="Search by Student ID, name, roll no, or email..." aria-label="Search students" />
+            </div>
+
+            <div id="select-filter-dept" class="custom-select" data-value="All">
+              <button type="button" class="select-trigger compact" aria-haspopup="listbox" aria-expanded="false" aria-label="Filter by department">
+                <span class="select-trigger-label">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                  <span class="select-value truncate">All Departments</span>
+                </span>
+                <svg class="select-chevron" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <ul class="select-menu" role="listbox">
+                <li><button type="button" class="select-option selected" data-value="All" role="option" aria-selected="true"><span>All Departments</span><span class="select-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button></li>
+                <li><button type="button" class="select-option" data-value="Computer Science" role="option" aria-selected="false"><span>Computer Science</span><span class="select-check"></span></button></li>
+                <li><button type="button" class="select-option" data-value="Electronics" role="option" aria-selected="false"><span>Electronics</span><span class="select-check"></span></button></li>
+                <li><button type="button" class="select-option" data-value="Mechanical" role="option" aria-selected="false"><span>Mechanical</span><span class="select-check"></span></button></li>
+                <li><button type="button" class="select-option" data-value="Civil" role="option" aria-selected="false"><span>Civil</span><span class="select-check"></span></button></li>
+                <li><button type="button" class="select-option" data-value="Data Science" role="option" aria-selected="false"><span>Data Science</span><span class="select-check"></span></button></li>
+                <li><button type="button" class="select-option" data-value="Information Tech" role="option" aria-selected="false"><span>Information Tech</span><span class="select-check"></span></button></li>
+              </ul>
+            </div>
+
+            <div id="select-filter-year" class="custom-select" data-value="All">
+              <button type="button" class="select-trigger compact" aria-haspopup="listbox" aria-expanded="false" aria-label="Filter by academic year">
+                <span class="select-trigger-label"><span class="select-value truncate">All Years</span></span>
+                <svg class="select-chevron" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <ul class="select-menu" role="listbox">
+                <li><button type="button" class="select-option selected" data-value="All" role="option" aria-selected="true"><span>All Years</span><span class="select-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button></li>
+                <li><button type="button" class="select-option" data-value="1st Year" role="option" aria-selected="false"><span>1st Year</span><span class="select-check"></span></button></li>
+                <li><button type="button" class="select-option" data-value="2nd Year" role="option" aria-selected="false"><span>2nd Year</span><span class="select-check"></span></button></li>
+                <li><button type="button" class="select-option" data-value="3rd Year" role="option" aria-selected="false"><span>3rd Year</span><span class="select-check"></span></button></li>
+                <li><button type="button" class="select-option" data-value="4th Year" role="option" aria-selected="false"><span>4th Year</span><span class="select-check"></span></button></li>
+              </ul>
+            </div>
+
+            <div id="select-filter-status" class="custom-select" data-value="All">
+              <button type="button" class="select-trigger compact" aria-haspopup="listbox" aria-expanded="false" aria-label="Filter by status">
+                <span class="select-trigger-label"><span class="select-value truncate">All Statuses</span></span>
+                <svg class="select-chevron" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <ul class="select-menu" role="listbox">
+                <li><button type="button" class="select-option selected" data-value="All" role="option" aria-selected="true"><span>All Statuses</span><span class="select-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button></li>
+                <li><button type="button" class="select-option" data-value="Active" role="option" aria-selected="false"><span>Active</span><span class="select-check"></span></button></li>
+                <li><button type="button" class="select-option" data-value="At Risk" role="option" aria-selected="false"><span>At Risk</span><span class="select-check"></span></button></li>
+                <li><button type="button" class="select-option" data-value="On Leave" role="option" aria-selected="false"><span>On Leave</span><span class="select-check"></span></button></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" style="min-width:780px">
+            <thead>
+              <tr>
+                <th>Student ID</th>
+                <th>Student Name</th>
+                <th>Department</th>
+                <th>Year</th>
+                <th>Attendance</th>
+                <th>Status</th>
+                <th style="text-align:right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="student-records-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Inspect Student Modal -->
+    <div id="inspect-student-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Student Profile">
+      <div class="modal-backdrop" data-modal-close></div>
+      <div class="modal-dialog" style="max-width:440px">
+        <div class="modal-head">
+          <div>
+            <h2 class="modal-title" id="inspect-title">Student Profile</h2>
+            <p class="modal-subtitle" id="inspect-subtitle"></p>
+          </div>
+          <button type="button" class="icon-btn icon-btn-ghost" data-modal-close aria-label="Close modal">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <div class="modal-body" id="inspect-body"></div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-primary btn-md" data-modal-close>Close</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../js/icons.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/script.js"></script>
+  </body>
+</html>

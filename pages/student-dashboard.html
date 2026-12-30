@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dashboard — AttendFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body data-page="student-dashboard">
+    <div id="app-shell-mount"></div>
+
+    <div id="page-content" class="hidden flex flex-col gap-5">
+      <!-- Profile + Radial Gauge -->
+      <section class="analytics-grid">
+        <article class="card card-lg col-span-8 flex flex-col justify-between gap-5" style="position:relative;overflow:hidden">
+          <div style="position:absolute;right:-48px;top:-48px;width:220px;height:220px;border-radius:50%;background:var(--royal-50);pointer-events:none"></div>
+          <div class="profile-banner-inner">
+            <div class="profile-identity">
+              <div class="avatar avatar-xl avatar-hero">AS</div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="font-display" style="font-size:22px;font-weight:700;color:var(--slate-900)">Aarav Sharma</h2>
+                  <span class="badge badge-success badge-sm"><span class="badge-dot"></span>Good Standing</span>
+                </div>
+                <p style="font-size:13px;color:var(--slate-600);margin-top:2px">Computer Science · 3rd Year (Sem 6)</p>
+                <div class="profile-meta-row">
+                  <span class="profile-meta-item font-mono">STU-2026-001</span>
+                  <span class="profile-meta-item">aarav.sharma@college.edu</span>
+                  <span class="profile-meta-item">Mentor: Dr. Elena Rostova</span>
+                </div>
+              </div>
+            </div>
+            <button type="button" id="student-download-btn" class="btn btn-secondary btn-sm">Download Summary</button>
+          </div>
+
+          <div class="kpi-grid-3" style="position:relative">
+            <div class="card card-interactive stat-card">
+              <div class="stat-card-top">
+                <div class="stat-icon emerald">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                </div>
+                <span class="stat-delta positive">91.2%</span>
+              </div>
+              <div>
+                <p class="stat-label">Present Days</p>
+                <p class="stat-value">104</p>
+                <p class="stat-subtext">Out of 114 total sessions</p>
+              </div>
+            </div>
+
+            <div class="card card-interactive stat-card">
+              <div class="stat-card-top">
+                <div class="stat-icon rose">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+                </div>
+                <span class="stat-delta negative">6.1%</span>
+              </div>
+              <div>
+                <p class="stat-label">Absent Days</p>
+                <p class="stat-value">7</p>
+                <p class="stat-subtext">2 fewer than last semester</p>
+              </div>
+            </div>
+
+            <div class="card card-interactive stat-card">
+              <div class="stat-card-top">
+                <div class="stat-icon amber">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <span class="stat-delta neutral">2.6%</span>
+              </div>
+              <div>
+                <p class="stat-label">Approved Leave</p>
+                <p class="stat-value">3</p>
+                <p class="stat-subtext">Medical &amp; hackathon travel</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card card-lg col-span-4 gauge-card">
+          <div class="flex items-center justify-between w-full">
+            <p style="font-size:14px;font-weight:600;color:var(--slate-900)">Overall Attendance</p>
+            <span class="badge badge-royal badge-sm">Min. 75%</span>
+          </div>
+
+          <div class="gauge-wrap">
+            <svg width="164" height="164" viewBox="0 0 140 140" style="transform:rotate(-90deg)" aria-hidden="true">
+              <defs>
+                <linearGradient id="afRingGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#1d4ed8"/>
+                  <stop offset="100%" stop-color="#3b82f6"/>
+                </linearGradient>
+              </defs>
+              <circle cx="70" cy="70" r="56" fill="none" stroke="#e2e8f0" stroke-width="12"/>
+              <circle id="student-gauge-arc" cx="70" cy="70" r="56" fill="none" stroke="url(#afRingGrad)" stroke-width="12" stroke-linecap="round"/>
+            </svg>
+            <div class="gauge-center">
+              <span id="student-gauge-val" class="gauge-value">91.2%</span>
+              <span class="gauge-status">On Track</span>
+            </div>
+          </div>
+
+          <div class="alert alert-success w-full" style="text-align:left">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+            <p style="font-size:12px"><strong>+16.2% above requirement.</strong> You are eligible for semester finals and can safely take up to <strong>6 leave days</strong>.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Monthly Chart + Subject Breakdown -->
+      <section class="analytics-grid">
+        <article class="card col-span-7 flex flex-col gap-4">
+          <div class="card-header">
+            <div class="card-header-info">
+              <h3 class="card-title">Monthly Attendance Chart</h3>
+              <p class="card-subtitle">Sessions attended, missed, and excused from Jul to Dec 2026</p>
+            </div>
+            <div class="chart-legend" style="font-size:11px;gap:12px">
+              <span class="legend-item"><span class="legend-dot" style="background:var(--royal-700);width:8px;height:8px"></span>Present</span>
+              <span class="legend-item"><span class="legend-dot" style="background:var(--rose-500);width:8px;height:8px"></span>Absent</span>
+              <span class="legend-item"><span class="legend-dot" style="background:var(--amber-400);width:8px;height:8px"></span>Leave</span>
+            </div>
+          </div>
+          <div class="svg-chart-wrap sm">
+            <div id="student-monthly-chart" style="width:100%;height:100%"></div>
+            <div id="student-chart-tooltip" class="chart-tooltip"></div>
+          </div>
+        </article>
+
+        <article class="card col-span-5 flex flex-col gap-4">
+          <div class="card-header">
+            <div class="card-header-info">
+              <h3 class="card-title">Subject-wise Breakdown</h3>
+              <p class="card-subtitle">Semester 6 enrolled courses</p>
+            </div>
+            <span class="badge badge-neutral badge-sm">5 Subjects</span>
+          </div>
+          <div id="student-subjects-list" class="flex flex-col gap-3"></div>
+        </article>
+      </section>
+
+      <!-- Attendance History Table -->
+      <section class="card card-none">
+        <div class="table-toolbar">
+          <div class="table-toolbar-row">
+            <div>
+              <h3 class="card-title">Attendance History</h3>
+              <p class="card-subtitle">Detailed session-by-session log across December 2026</p>
+            </div>
+            <div class="seg-tabs" role="group" aria-label="Filter attendance history">
+              <button type="button" class="seg-tab active" data-history-filter="all">All</button>
+              <button type="button" class="seg-tab" data-history-filter="present">Present</button>
+              <button type="button" class="seg-tab" data-history-filter="absent">Absent</button>
+              <button type="button" class="seg-tab" data-history-filter="leave">Leave</button>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" style="min-width:720px">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Subject</th>
+                <th>Faculty</th>
+                <th>Time Slot</th>
+                <th>Status</th>
+                <th>Remark</th>
+              </tr>
+            </thead>
+            <tbody id="student-history-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <script src="../js/icons.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/script.js"></script>
+  </body>
+</html>
