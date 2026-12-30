@@ -68,9 +68,11 @@
 
   window.AttendIcons = {
     svg: function (name, size, className) {
-      var s = size || 18;
-      var cls = className ? ' class="' + className + '"' : '';
-      var body = PATHS[name] || '';
+      var n = Number(size);
+      var s = Number.isFinite(n) && n > 0 && n <= 128 ? n : 18;
+      var safeCls = className ? String(className).replace(/[^a-zA-Z0-9_\-\s]/g, '').trim() : '';
+      var cls = safeCls ? ' class="' + safeCls + '"' : '';
+      var body = Object.prototype.hasOwnProperty.call(PATHS, name) ? PATHS[name] : '';
       return (
         '<svg xmlns="http://www.w3.org/2000/svg" width="' + s + '" height="' + s +
         '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +

@@ -1,82 +1,22 @@
 /* ==========================================================================
-   AttendFlow — Sample Data & Future Flask REST API Layer
+   AttendFlow — Static Development Mock Datasets
    --------------------------------------------------------------------------
-   NOTE FOR BACKEND TEAM (Python + Flask + PostgreSQL):
-   All data in this file is static sample data for UI/UX demonstration.
-   Authentication and database persistence are NOT implemented yet.
-   Replace the stub calls inside `window.AttendFlowAPI` with real fetch()
-   requests once Flask endpoints are live.
+   NOTICE:
+   All records in this file are strictly sample fixtures for frontend
+   development and UI/UX demonstration when `AttendFlowConfig.USE_MOCK_API`
+   is `true`. No plaintext passwords, secrets, or real PII are stored here.
+   Real authentication, authorization, and PostgreSQL persistence must be
+   provided by the Python Flask backend (see docs/API_INTEGRATION.md).
    ========================================================================== */
 
 (function (window) {
   'use strict';
 
-  /* ------------------------------------------------------------------
-     API Configuration Stub (Flask + PostgreSQL Integration)
-     ------------------------------------------------------------------ */
-  var API_BASE_URL = '/api/v1'; // e.g. http://localhost:5000/api/v1
-
-  window.AttendFlowAPI = {
-    baseUrl: API_BASE_URL,
-
-    /**
-     * TODO: Connect to Flask POST /api/v1/auth/login
-     * Expected JSON body: { email, password, role, remember_me }
-     * Expected response:  { access_token, user: { id, name, email, role } }
-     */
-    login: function (payload) {
-      return Promise.resolve({
-        demoMode: true,
-        message: 'Demo mode only — no real authentication performed.',
-        payload: payload
-      });
-    },
-
-    /**
-     * TODO: Connect to Flask GET /api/v1/students?search=&department=&year=&status=
-     */
-    fetchStudents: function (filters) {
-      // return fetch(API_BASE_URL + '/students?' + new URLSearchParams(filters)).then(r => r.json());
-      return Promise.resolve({ demoMode: true, filters: filters || {} });
-    },
-
-    /**
-     * TODO: Connect to Flask POST /api/v1/students
-     * Expected JSON body: { student_id, name, email, department, year }
-     */
-    createStudent: function (student) {
-      // return fetch(API_BASE_URL + '/students', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(student) });
-      return Promise.resolve({ demoMode: true, student: student });
-    },
-
-    /**
-     * TODO: Connect to Flask DELETE /api/v1/students/<student_id>
-     */
-    deleteStudent: function (studentId) {
-      // return fetch(API_BASE_URL + '/students/' + encodeURIComponent(studentId), { method: 'DELETE' });
-      return Promise.resolve({ demoMode: true, studentId: studentId });
-    },
-
-    /**
-     * TODO: Connect to Flask POST /api/v1/attendance/sessions
-     * Expected JSON body: { class_id, date, records: [{ student_id, status, remark }] }
-     */
-    submitAttendance: function (sessionPayload) {
-      // return fetch(API_BASE_URL + '/attendance/sessions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(sessionPayload) });
-      return Promise.resolve({ demoMode: true, sessionPayload: sessionPayload });
-    }
-  };
-
-  /* ------------------------------------------------------------------
-     Static Sample Data (Matches the React UI/UX Prototype)
-     ------------------------------------------------------------------ */
   window.AttendData = {
-    DEMO_PASSWORD: 'AttendFlow@2026',
-
     ROLES: [
       { id: 'admin', label: 'Admin', desc: 'Operations & analytics', email: 'admin@attendflow.edu', userName: 'Sarah Jenkins', roleTitle: 'System Admin', icon: 'shield-check', home: 'admin-dashboard.html' },
       { id: 'teacher', label: 'Teacher', desc: 'Mark class attendance', email: 'elena.rostova@attendflow.edu', userName: 'Dr. Elena Rostova', roleTitle: 'Faculty · CS', icon: 'clipboard-check', home: 'teacher-dashboard.html' },
-      { id: 'student', label: 'Student', desc: 'Track personal record', email: 'aarav.sharma@college.edu', userName: 'Aarav Sharma', roleTitle: 'CS · 3rd Year', icon: 'graduation-cap', home: 'student-dashboard.html' }
+      { id: 'student', label: 'Student', desc: 'Track personal record', email: 'aarav.sharma@college.edu', userName: 'Aarav Sharma', roleTitle: 'CS · 3rd Year', icon: 'graduation-cap', home: 'student-dashboard.html', studentId: 'STU-2026-001' }
     ],
 
     DEPARTMENTS: [
@@ -101,6 +41,16 @@
       completedToday: 2,
       avgClassRate: 91.4
     },
+
+    INITIAL_TEACHERS: [
+      { id: 'FAC-1042', name: 'Dr. Elena Rostova', title: 'Associate Professor', department: 'Computer Science', email: 'elena.rostova@attendflow.edu', office: 'Block C · Room 314', assignedClasses: 4, status: 'Active', avatarTheme: 'avatar-indigo' },
+      { id: 'FAC-1018', name: 'Prof. Marcus Lee', title: 'Assistant Professor', department: 'Data Science', email: 'marcus.lee@attendflow.edu', office: 'Block D · Room 208', assignedClasses: 3, status: 'Active', avatarTheme: 'avatar-royal' },
+      { id: 'FAC-1025', name: 'Dr. Priya Nair', title: 'Professor & HOD', department: 'Electronics', email: 'priya.nair@attendflow.edu', office: 'Block B · Room 105', assignedClasses: 3, status: 'Active', avatarTheme: 'avatar-emerald' },
+      { id: 'FAC-1031', name: 'Prof. Adrian Hayes', title: 'Senior Lecturer', department: 'Computer Science', email: 'adrian.hayes@attendflow.edu', office: 'Block C · Room 309', assignedClasses: 4, status: 'Active', avatarTheme: 'avatar-sky' },
+      { id: 'FAC-1050', name: 'Dr. Hana Sato', title: 'Associate Professor', department: 'Information Tech', email: 'hana.sato@attendflow.edu', office: 'Block A · Room 402', assignedClasses: 3, status: 'Active', avatarTheme: 'avatar-violet' },
+      { id: 'FAC-1064', name: 'Prof. David Brooks', title: 'Assistant Professor', department: 'Mechanical', email: 'david.brooks@attendflow.edu', office: 'Block E · Room 118', assignedClasses: 2, status: 'On Leave', avatarTheme: 'avatar-amber' },
+      { id: 'FAC-1072', name: 'Dr. Robert Kim', title: 'Professor', department: 'Civil', email: 'robert.kim@attendflow.edu', office: 'Block F · Room 201', assignedClasses: 3, status: 'Active', avatarTheme: 'avatar-royal' }
+    ],
 
     TEACHER_CLASSES: [
       { id: 'cls-cs301', code: 'CS-301', name: 'Data Structures & Algorithms', department: 'Computer Science', year: '3rd Year', room: 'LH-204', timeSlot: '09:30 AM – 10:30 AM' },
@@ -127,6 +77,19 @@
       { id: 'STU-2026-015', name: 'Vikram Joshi', email: 'vikram.joshi@college.edu', department: 'Computer Science', year: '3rd Year', semester: 'Sem 6', attendanceRate: 90.4, presentDays: 103, absentDays: 8, leaveDays: 3, status: 'Active', avatarTheme: 'avatar-emerald', rollNo: 'CS301-15', mentor: 'Dr. Elena Rostova' },
       { id: 'STU-2026-016', name: 'Neha Kulkarni', email: 'neha.k@college.edu', department: 'Information Tech', year: '2nd Year', semester: 'Sem 4', attendanceRate: 97.4, presentDays: 111, absentDays: 2, leaveDays: 1, status: 'Active', avatarTheme: 'avatar-indigo', rollNo: 'IT206-03', mentor: 'Dr. Hana Sato' }
     ],
+
+    ADMIN_STATS_BASE: {
+      totalStudentsCampus: 2480,
+      totalTeachers: 142,
+      activeTeachersToday: 138,
+      teachersOnLeave: 4,
+      scheduledSessionsToday: 142,
+      loggedSessionsToday: 138,
+      presentToday: 2218,
+      absentToday: 262,
+      approvedLeavesToday: 52,
+      unexcusedAbsentToday: 210
+    },
 
     ADMIN_WEEKLY_DATA: [
       { label: 'Mon', present: 2248, absent: 184, leave: 48 },
@@ -181,16 +144,16 @@
     ],
 
     STUDENT_HISTORY: [
-      { date: 'Dec 30, 2026', day: 'Wed', code: 'CS-301', name: 'Data Structures & Algorithms', faculty: 'Dr. Elena Rostova', slot: '09:30 AM – 10:30 AM', status: 'present', remark: '' },
-      { date: 'Dec 29, 2026', day: 'Tue', code: 'CS-302', name: 'Computer Networks', faculty: 'Prof. Adrian Hayes', slot: '11:00 AM – 12:00 PM', status: 'present', remark: '' },
-      { date: 'Dec 28, 2026', day: 'Mon', code: 'CS-305', name: 'Operating Systems Lab', faculty: 'Dr. Elena Rostova', slot: '03:30 PM – 05:00 PM', status: 'leave', remark: 'Inter-college hackathon travel' },
-      { date: 'Dec 26, 2026', day: 'Sat', code: 'CS-308', name: 'Theory of Computation', faculty: 'Prof. Marcus Lee', slot: '10:00 AM – 11:00 AM', status: 'present', remark: '' },
-      { date: 'Dec 24, 2026', day: 'Thu', code: 'CS-304', name: 'Software Engineering', faculty: 'Dr. Hana Sato', slot: '02:00 PM – 03:00 PM', status: 'present', remark: '' },
-      { date: 'Dec 22, 2026', day: 'Tue', code: 'CS-302', name: 'Computer Networks', faculty: 'Prof. Adrian Hayes', slot: '11:00 AM – 12:00 PM', status: 'absent', remark: 'Unexcused absence' },
-      { date: 'Dec 21, 2026', day: 'Mon', code: 'CS-301', name: 'Data Structures & Algorithms', faculty: 'Dr. Elena Rostova', slot: '09:30 AM – 10:30 AM', status: 'present', remark: '' },
-      { date: 'Dec 19, 2026', day: 'Sat', code: 'CS-305', name: 'Operating Systems Lab', faculty: 'Dr. Elena Rostova', slot: '03:30 PM – 05:00 PM', status: 'present', remark: '' },
-      { date: 'Dec 17, 2026', day: 'Thu', code: 'CS-308', name: 'Theory of Computation', faculty: 'Prof. Marcus Lee', slot: '10:00 AM – 11:00 AM', status: 'absent', remark: 'Health checkup' },
-      { date: 'Dec 16, 2026', day: 'Wed', code: 'CS-304', name: 'Software Engineering', faculty: 'Dr. Hana Sato', slot: '02:00 PM – 03:00 PM', status: 'present', remark: '' }
+      { isoDate: '2026-12-30', date: 'Dec 30, 2026', day: 'Wed', code: 'CS-301', name: 'Data Structures & Algorithms', faculty: 'Dr. Elena Rostova', slot: '09:30 AM – 10:30 AM', status: 'present', remark: '' },
+      { isoDate: '2026-12-29', date: 'Dec 29, 2026', day: 'Tue', code: 'CS-302', name: 'Computer Networks', faculty: 'Prof. Adrian Hayes', slot: '11:00 AM – 12:00 PM', status: 'present', remark: '' },
+      { isoDate: '2026-12-28', date: 'Dec 28, 2026', day: 'Mon', code: 'CS-305', name: 'Operating Systems Lab', faculty: 'Dr. Elena Rostova', slot: '03:30 PM – 05:00 PM', status: 'leave', remark: 'Inter-college hackathon travel' },
+      { isoDate: '2026-12-26', date: 'Dec 26, 2026', day: 'Sat', code: 'CS-308', name: 'Theory of Computation', faculty: 'Prof. Marcus Lee', slot: '10:00 AM – 11:00 AM', status: 'present', remark: '' },
+      { isoDate: '2026-12-24', date: 'Dec 24, 2026', day: 'Thu', code: 'CS-304', name: 'Software Engineering', faculty: 'Dr. Hana Sato', slot: '02:00 PM – 03:00 PM', status: 'present', remark: '' },
+      { isoDate: '2026-12-22', date: 'Dec 22, 2026', day: 'Tue', code: 'CS-302', name: 'Computer Networks', faculty: 'Prof. Adrian Hayes', slot: '11:00 AM – 12:00 PM', status: 'absent', remark: 'Unexcused absence' },
+      { isoDate: '2026-12-21', date: 'Dec 21, 2026', day: 'Mon', code: 'CS-301', name: 'Data Structures & Algorithms', faculty: 'Dr. Elena Rostova', slot: '09:30 AM – 10:30 AM', status: 'present', remark: '' },
+      { isoDate: '2026-12-19', date: 'Dec 19, 2026', day: 'Sat', code: 'CS-305', name: 'Operating Systems Lab', faculty: 'Dr. Elena Rostova', slot: '03:30 PM – 05:00 PM', status: 'present', remark: '' },
+      { isoDate: '2026-12-17', date: 'Dec 17, 2026', day: 'Thu', code: 'CS-308', name: 'Theory of Computation', faculty: 'Prof. Marcus Lee', slot: '10:00 AM – 11:00 AM', status: 'absent', remark: 'Health checkup' },
+      { isoDate: '2026-12-16', date: 'Dec 16, 2026', day: 'Wed', code: 'CS-304', name: 'Software Engineering', faculty: 'Dr. Hana Sato', slot: '02:00 PM – 03:00 PM', status: 'present', remark: '' }
     ]
   };
 })(window);

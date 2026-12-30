@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Student Dashboard — AttendFlow</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d4ed8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l4.2 4.2L15.5 7.5'/%3E%3Cpath d='M13 14l2.5 2.5L20 11' opacity='0.65'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -19,17 +20,17 @@
           <div style="position:absolute;right:-48px;top:-48px;width:220px;height:220px;border-radius:50%;background:var(--royal-50);pointer-events:none"></div>
           <div class="profile-banner-inner">
             <div class="profile-identity">
-              <div class="avatar avatar-xl avatar-hero">AS</div>
+              <div class="avatar avatar-xl avatar-hero" id="student-avatar">AS</div>
               <div>
                 <div class="flex flex-wrap items-center gap-2">
-                  <h2 class="font-display" style="font-size:22px;font-weight:700;color:var(--slate-900)">Aarav Sharma</h2>
-                  <span class="badge badge-success badge-sm"><span class="badge-dot"></span>Good Standing</span>
+                  <h2 class="font-display" id="student-name" style="font-size:22px;font-weight:700;color:var(--slate-900)">Aarav Sharma</h2>
+                  <span id="student-standing-badge" class="badge badge-success badge-sm"><span class="badge-dot"></span>Good Standing</span>
                 </div>
-                <p style="font-size:13px;color:var(--slate-600);margin-top:2px">Computer Science · 3rd Year (Sem 6)</p>
+                <p id="student-meta-dept" style="font-size:13px;color:var(--slate-600);margin-top:2px">Computer Science · 3rd Year (Sem 6)</p>
                 <div class="profile-meta-row">
-                  <span class="profile-meta-item font-mono">STU-2026-001</span>
-                  <span class="profile-meta-item">aarav.sharma@college.edu</span>
-                  <span class="profile-meta-item">Mentor: Dr. Elena Rostova</span>
+                  <span id="student-meta-id" class="profile-meta-item font-mono">STU-2026-001</span>
+                  <span id="student-meta-email" class="profile-meta-item">aarav.sharma@college.edu</span>
+                  <span id="student-meta-mentor" class="profile-meta-item">Mentor: Dr. Elena Rostova</span>
                 </div>
               </div>
             </div>
@@ -42,12 +43,12 @@
                 <div class="stat-icon emerald">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
                 </div>
-                <span class="stat-delta positive">91.2%</span>
+                <span class="stat-delta positive" id="student-present-pct">—</span>
               </div>
               <div>
                 <p class="stat-label">Present Days</p>
-                <p class="stat-value">104</p>
-                <p class="stat-subtext">Out of 114 total sessions</p>
+                <p class="stat-value" id="student-present-val">—</p>
+                <p class="stat-subtext" id="student-total-sub">Loading session count...</p>
               </div>
             </div>
 
@@ -56,12 +57,12 @@
                 <div class="stat-icon rose">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
                 </div>
-                <span class="stat-delta negative">6.1%</span>
+                <span class="stat-delta negative" id="student-absent-pct">—</span>
               </div>
               <div>
                 <p class="stat-label">Absent Days</p>
-                <p class="stat-value">7</p>
-                <p class="stat-subtext">2 fewer than last semester</p>
+                <p class="stat-value" id="student-absent-val">—</p>
+                <p class="stat-subtext">Recorded unexcused absences</p>
               </div>
             </div>
 
@@ -70,12 +71,12 @@
                 <div class="stat-icon amber">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 </div>
-                <span class="stat-delta neutral">2.6%</span>
+                <span class="stat-delta neutral" id="student-leave-pct">—</span>
               </div>
               <div>
                 <p class="stat-label">Approved Leave</p>
-                <p class="stat-value">3</p>
-                <p class="stat-subtext">Medical &amp; hackathon travel</p>
+                <p class="stat-value" id="student-leave-val">—</p>
+                <p class="stat-subtext">Medical &amp; approved leaves</p>
               </div>
             </div>
           </div>
@@ -99,14 +100,14 @@
               <circle id="student-gauge-arc" cx="70" cy="70" r="56" fill="none" stroke="url(#afRingGrad)" stroke-width="12" stroke-linecap="round"/>
             </svg>
             <div class="gauge-center">
-              <span id="student-gauge-val" class="gauge-value">91.2%</span>
-              <span class="gauge-status">On Track</span>
+              <span id="student-gauge-val" class="gauge-value">—</span>
+              <span id="student-gauge-status" class="gauge-status">On Track</span>
             </div>
           </div>
 
-          <div class="alert alert-success w-full" style="text-align:left">
+          <div id="student-gauge-alert" class="alert alert-success w-full" style="text-align:left">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
-            <p style="font-size:12px"><strong>+16.2% above requirement.</strong> You are eligible for semester finals and can safely take up to <strong>6 leave days</strong>.</p>
+            <p style="font-size:12px">Calculating your semester attendance margin...</p>
           </div>
         </article>
       </section>
@@ -137,7 +138,7 @@
               <h3 class="card-title">Subject-wise Breakdown</h3>
               <p class="card-subtitle">Semester 6 enrolled courses</p>
             </div>
-            <span class="badge badge-neutral badge-sm">5 Subjects</span>
+            <span class="badge badge-neutral badge-sm" id="student-subjects-badge">5 Subjects</span>
           </div>
           <div id="student-subjects-list" class="flex flex-col gap-3"></div>
         </article>
@@ -151,15 +152,22 @@
               <h3 class="card-title">Attendance History</h3>
               <p class="card-subtitle">Detailed session-by-session log across December 2026</p>
             </div>
-            <div class="seg-tabs" role="group" aria-label="Filter attendance history">
-              <button type="button" class="seg-tab active" data-history-filter="all">All</button>
-              <button type="button" class="seg-tab" data-history-filter="present">Present</button>
-              <button type="button" class="seg-tab" data-history-filter="absent">Absent</button>
-              <button type="button" class="seg-tab" data-history-filter="leave">Leave</button>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="student-history-subject" class="input compact history-filter-control" aria-label="Filter history by subject">
+                <option value="All">All Subjects</option>
+              </select>
+              <input type="date" id="student-history-date" class="input compact history-filter-control" aria-label="Filter history by date" />
+              <div class="seg-tabs" role="group" aria-label="Filter attendance history by status">
+                <button type="button" class="seg-tab active" data-history-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="seg-tab" data-history-filter="present" aria-pressed="false">Present</button>
+                <button type="button" class="seg-tab" data-history-filter="absent" aria-pressed="false">Absent</button>
+                <button type="button" class="seg-tab" data-history-filter="leave" aria-pressed="false">Leave</button>
+              </div>
+              <button type="button" id="student-clear-filters-btn" class="btn btn-ghost btn-xs hidden">Clear</button>
             </div>
           </div>
         </div>
-        <div class="table-wrap">
+        <div class="table-wrap" role="region" aria-label="Student attendance history" tabindex="0">
           <table class="data-table" style="min-width:720px">
             <thead>
               <tr>
@@ -177,9 +185,20 @@
       </section>
     </div>
 
+    <script src="../js/config.js"></script>
     <script src="../js/icons.js"></script>
     <script src="../js/data.js"></script>
-    <script src="../js/app.js"></script>
-    <script src="../js/script.js"></script>
+    <script src="../js/modules/utils.js"></script>
+    <script src="../js/modules/notifications.js"></script>
+    <script src="../js/modules/validation.js"></script>
+    <script src="../js/modules/storage.js"></script>
+    <script src="../js/modules/components.js"></script>
+    <script src="../js/modules/mock-adapter.js"></script>
+    <script src="../js/modules/api.js"></script>
+    <script src="../js/modules/auth.js"></script>
+    <script src="../js/modules/attendance.js"></script>
+    <script src="../js/modules/shell.js"></script>
+    <script src="../js/modules/pages/student.js"></script>
+    <script src="../js/main.js"></script>
   </body>
 </html>
