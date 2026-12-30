@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Flow — AttendFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body data-page="user-flow">
+    <div id="app-shell-mount"></div>
+
+    <div id="page-content" class="hidden flex flex-col gap-5">
+      <section class="card card-lg">
+        <div class="card-header" style="align-items:center">
+          <div class="card-header-info">
+            <span class="badge badge-royal badge-sm" style="margin-bottom:8px">UX Architecture Deliverable</span>
+            <h2 class="font-display" style="font-size:22px;font-weight:700;color:var(--slate-900)">End-to-End Role User Flows</h2>
+            <p style="font-size:13px;color:var(--slate-600);margin-top:4px;max-width:640px">
+              Switch between Admin, Teacher, and Student journeys below. Click any step node to inspect its UX rationale and jump directly to the live screen.
+            </p>
+          </div>
+          <div class="seg-tabs" role="group" aria-label="Choose role user flow">
+            <button type="button" class="seg-tab active" data-flow-role="admin">Admin</button>
+            <button type="button" class="seg-tab" data-flow-role="teacher">Teacher</button>
+            <button type="button" class="seg-tab" data-flow-role="student">Student</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card card-lg bg-wireframe-dots">
+        <div class="flex flex-wrap items-center justify-between gap-3" style="margin-bottom:20px">
+          <div class="flex flex-wrap items-center gap-3">
+            <span id="flow-role-badge"></span>
+            <span id="flow-role-summary" style="font-size:12px;color:var(--slate-700)"></span>
+          </div>
+          <span style="font-size:11.5px;font-weight:600;color:var(--slate-600)">4 Core Steps</span>
+        </div>
+
+        <div id="flow-diagram-grid" class="flow-grid"></div>
+
+        <div class="card" style="margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+          <div style="max-width:640px">
+            <div class="flex items-center gap-2" style="margin-bottom:6px">
+              <span class="badge badge-royal badge-sm">Selected Step</span>
+              <h4 id="flow-inspector-title" class="font-display" style="font-size:14px;font-weight:700;color:var(--slate-900)"></h4>
+            </div>
+            <p style="font-size:13px;color:var(--slate-600);line-height:1.5">
+              <strong style="color:var(--slate-900)">UX Rationale:</strong>
+              <span id="flow-inspector-note"></span>
+            </p>
+          </div>
+          <a id="flow-inspector-link" href="admin-dashboard.html" class="btn btn-primary btn-sm">Open Live Screen</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header" style="margin-bottom:16px">
+          <div class="card-header-info">
+            <h3 class="card-title">Information Architecture &amp; Feedback Loop</h3>
+            <p class="card-subtitle">How actions across roles synchronize inside a Flask + PostgreSQL SaaS system</p>
+          </div>
+        </div>
+        <div class="kpi-grid-3">
+          <div style="padding:16px;border-radius:12px;background:var(--slate-50);border:1px solid var(--slate-200)">
+            <p class="font-display" style="font-size:14px;font-weight:600;color:var(--slate-900)">1. Teacher Captures Truth</p>
+            <p style="font-size:12px;color:var(--slate-600);margin-top:6px;line-height:1.5">Marking Present, Absent, or Leave generates timestamped class records in seconds with zero paper errors.</p>
+          </div>
+          <div style="padding:16px;border-radius:12px;background:var(--slate-50);border:1px solid var(--slate-200)">
+            <p class="font-display" style="font-size:14px;font-weight:600;color:var(--slate-900)">2. Admin Monitors Health</p>
+            <p style="font-size:12px;color:var(--slate-600);margin-top:6px;line-height:1.5">Submitted rolls feed campus KPI cards, department comparison charts, and automated &lt;75% risk alerts.</p>
+          </div>
+          <div style="padding:16px;border-radius:12px;background:var(--slate-50);border:1px solid var(--slate-200)">
+            <p class="font-display" style="font-size:14px;font-weight:600;color:var(--slate-900)">3. Student Stays Informed</p>
+            <p style="font-size:12px;color:var(--slate-600);margin-top:6px;line-height:1.5">Real-time updates reflect in the student attendance ring and subject history, encouraging proactive attendance.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="../js/icons.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/script.js"></script>
+  </body>
+</html>

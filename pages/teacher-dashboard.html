@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teacher Attendance — AttendFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body data-page="teacher-dashboard">
+    <div id="app-shell-mount"></div>
+
+    <div id="page-content" class="hidden flex flex-col gap-5">
+      <!-- Teacher Profile Banner -->
+      <section class="card card-lg" style="position:relative;overflow:hidden">
+        <div style="position:absolute;right:0;top:0;bottom:0;width:240px;background:linear-gradient(90deg,transparent,rgba(239,246,255,0.8));pointer-events:none"></div>
+        <div class="profile-banner-inner">
+          <div class="profile-identity">
+            <div class="avatar avatar-xl avatar-hero">ER</div>
+            <div style="min-width:0">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="font-display" style="font-size:20px;font-weight:700;color:var(--slate-900)">Dr. Elena Rostova</h2>
+                <span class="badge badge-royal badge-sm">FAC-1042</span>
+              </div>
+              <p style="font-size:13px;color:var(--slate-600);margin-top:2px">Associate Professor · Computer Science</p>
+              <div class="profile-meta-row">
+                <span class="profile-meta-item">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+                  Block C · Room 314
+                </span>
+                <span class="profile-meta-item">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  elena.rostova@attendflow.edu
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="teacher-kpi-strip">
+            <div class="mini-metric">
+              <p class="mini-metric-label">Classes Today</p>
+              <p class="mini-metric-val">4</p>
+            </div>
+            <div class="mini-metric emerald">
+              <p class="mini-metric-label">Submitted</p>
+              <p class="mini-metric-val" id="teacher-submitted-metric">2/4</p>
+            </div>
+            <div class="mini-metric royal">
+              <p class="mini-metric-label">Avg. Rate</p>
+              <p class="mini-metric-val">91.4%</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Class Selection & Session Date -->
+      <section class="analytics-grid">
+        <article class="card col-span-8">
+          <div class="card-header">
+            <div class="card-header-info">
+              <h3 class="card-title">Select Class Session</h3>
+              <p class="card-subtitle">Choose one of your assigned courses to load the student attendance roster</p>
+            </div>
+          </div>
+          <div id="teacher-class-grid" class="class-grid"></div>
+        </article>
+
+        <article class="card col-span-4 flex flex-col justify-between gap-4">
+          <div class="card-header">
+            <div class="card-header-info">
+              <h3 class="card-title">Session Date</h3>
+              <p class="card-subtitle">Step between lecture dates or pick any day</p>
+            </div>
+          </div>
+          <div class="flex flex-col gap-4">
+            <div class="date-stepper">
+              <button type="button" id="date-prev-btn" class="icon-btn" style="width:40px;height:40px" aria-label="Previous day">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <input type="date" id="session-date-input" aria-label="Lecture date" />
+              <button type="button" id="date-next-btn" class="icon-btn" style="width:40px;height:40px" aria-label="Next day">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+
+            <div style="padding:14px;border-radius:12px;background:var(--slate-50);border:1px solid var(--slate-200)">
+              <div class="flex items-center justify-between" style="font-size:12px;margin-bottom:8px">
+                <span style="font-weight:500;color:var(--slate-600)">Marking Progress</span>
+                <strong id="marking-pct" class="tabular-nums" style="color:var(--royal-700)">100%</strong>
+              </div>
+              <div class="progress-track"><div id="marking-progress-bar" class="progress-fill" style="width:100%"></div></div>
+              <div class="kpi-grid-3" style="grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center">
+                <div style="padding:6px;border-radius:8px;background:var(--emerald-50);border:1px solid var(--emerald-200)">
+                  <strong id="cnt-present" class="tabular-nums" style="font-size:14px;color:var(--emerald-800)">0</strong>
+                  <span style="display:block;font-size:10.5px;font-weight:600;color:var(--emerald-800)">Present</span>
+                </div>
+                <div style="padding:6px;border-radius:8px;background:var(--rose-50);border:1px solid var(--rose-200)">
+                  <strong id="cnt-absent" class="tabular-nums" style="font-size:14px;color:var(--rose-800)">0</strong>
+                  <span style="display:block;font-size:10.5px;font-weight:600;color:var(--rose-800)">Absent</span>
+                </div>
+                <div style="padding:6px;border-radius:8px;background:var(--amber-50);border:1px solid var(--amber-200)">
+                  <strong id="cnt-leave" class="tabular-nums" style="font-size:14px;color:var(--amber-800)">0</strong>
+                  <span style="display:block;font-size:10.5px;font-weight:600;color:var(--amber-800)">Leave</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="saved-session-banner" class="alert alert-success hidden" role="status">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Last saved at <strong id="saved-session-time"></strong>. Re-submit anytime to update (demo mode).</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Student Attendance Roster -->
+      <section class="card card-none">
+        <div class="table-toolbar">
+          <div class="table-toolbar-row">
+            <div>
+              <h3 class="card-title" id="roster-title">CS-301 · Data Structures &amp; Algorithms</h3>
+              <p class="card-subtitle" id="roster-subtitle">2026-12-30 · 09:30 AM – 10:30 AM</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="input-wrap" style="width:210px">
+                <span class="input-icon-left" style="left:11px">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                </span>
+                <input id="roster-search-input" type="search" class="input compact has-left" style="height:36px;font-size:12px;padding-left:34px" placeholder="Filter student or roll..." aria-label="Filter student or roll number" />
+              </div>
+              <button type="button" id="mark-all-present-btn" class="btn btn-soft btn-sm">Mark All Present</button>
+              <button type="button" id="clear-sheet-btn" class="btn btn-secondary btn-sm">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" style="min-width:780px">
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Roll No.</th>
+                <th>Overall %</th>
+                <th>Attendance Status</th>
+                <th>Optional Note</th>
+              </tr>
+            </thead>
+            <tbody id="teacher-roster-body"></tbody>
+          </table>
+        </div>
+
+        <div class="table-footer-bar">
+          <div class="flex flex-wrap items-center gap-3">
+            <span id="roster-ready-badge"></span>
+            <span id="roster-summary-text" class="tabular-nums" style="font-size:12px;color:var(--slate-600)"></span>
+          </div>
+          <button type="button" id="submit-attendance-btn" class="btn btn-primary btn-lg">Submit Attendance</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirm-submit-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Confirm attendance submission">
+      <div class="modal-backdrop" data-modal-close></div>
+      <div class="modal-dialog" style="max-width:420px">
+        <div class="modal-head">
+          <div>
+            <h2 class="modal-title">Confirm attendance submission</h2>
+            <p class="modal-subtitle" id="confirm-modal-subtitle"></p>
+          </div>
+          <button type="button" class="icon-btn icon-btn-ghost" data-modal-close aria-label="Close modal">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p style="font-size:12.5px;color:var(--slate-600);line-height:1.5;margin-bottom:16px">
+            Submitting updates the Admin Dashboard demo activity feed. Connect to Flask <code>POST /api/v1/attendance/sessions</code> for PostgreSQL persistence.
+          </p>
+          <div class="kpi-grid-3" style="grid-template-columns:repeat(3,1fr);gap:10px;text-align:center">
+            <div class="mini-metric emerald"><div class="mini-metric-val" id="confirm-present">0</div><div class="mini-metric-label">Present</div></div>
+            <div class="mini-metric" style="background:var(--rose-50);border-color:var(--rose-200)"><div class="mini-metric-val" style="color:var(--rose-800)" id="confirm-absent">0</div><div class="mini-metric-label" style="color:var(--rose-800)">Absent</div></div>
+            <div class="mini-metric" style="background:var(--amber-50);border-color:var(--amber-200)"><div class="mini-metric-val" style="color:var(--amber-800)" id="confirm-leave">0</div><div class="mini-metric-label" style="color:var(--amber-800)">Leave</div></div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-secondary btn-md" data-modal-close>Review Again</button>
+          <button type="button" id="confirm-save-btn" class="btn btn-primary btn-md">Confirm &amp; Save</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../js/icons.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/script.js"></script>
+  </body>
+</html>

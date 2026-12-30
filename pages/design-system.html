@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Design System — AttendFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body data-page="design-system">
+    <div id="app-shell-mount"></div>
+
+    <div id="page-content" class="hidden flex flex-col gap-5">
+      <!-- Hero Banner -->
+      <section class="hero-banner">
+        <div class="hero-banner-grid bg-blueprint-grid"></div>
+        <div class="hero-banner-content">
+          <span class="hero-pill">ATTENDFLOW FOUNDATIONS V1.0</span>
+          <h2 class="hero-title">Reusable SaaS Design System</h2>
+          <p class="hero-desc">
+            Single source of truth for color tokens, typography scale, spacing grid, elevation shadows, buttons, form controls, badges, and feedback alerts. Click any swatch to copy its hex value.
+          </p>
+        </div>
+        <div class="hero-stat-boxes">
+          <div class="hero-stat-box"><strong>8px</strong><span>Base Grid</span></div>
+          <div class="hero-stat-box"><strong>16px</strong><span>Card Radius</span></div>
+        </div>
+      </section>
+
+      <!-- Color Scale -->
+      <section class="card flex flex-col gap-4">
+        <div class="card-header">
+          <div class="card-header-info">
+            <h3 class="card-title">Brand &amp; Royal Blue Color Scale</h3>
+            <p class="card-subtitle">Primary interaction palette calibrated for crisp contrast and calm educational focus</p>
+          </div>
+        </div>
+
+        <div class="swatch-grid">
+          <button type="button" class="swatch-card" data-copy-hex="#EFF6FF" data-copy-name="Royal 50">
+            <div class="swatch-color" style="background:#EFF6FF"><span class="swatch-copy-pill">⧉</span></div>
+            <div class="swatch-meta"><p style="font-size:12px;font-weight:600">Royal 50</p><p class="font-mono" style="font-size:11px;color:var(--royal-700)">#EFF6FF</p><p style="font-size:10.5px;color:var(--slate-600);margin-top:4px">Active nav tint</p></div>
+          </button>
+          <button type="button" class="swatch-card" data-copy-hex="#DBEAFE" data-copy-name="Royal 100">
+            <div class="swatch-color" style="background:#DBEAFE"><span class="swatch-copy-pill">⧉</span></div>
+            <div class="swatch-meta"><p style="font-size:12px;font-weight:600">Royal 100</p><p class="font-mono" style="font-size:11px;color:var(--royal-700)">#DBEAFE</p><p style="font-size:10.5px;color:var(--slate-600);margin-top:4px">Soft pill highlight</p></div>
+          </button>
+          <button type="button" class="swatch-card" data-copy-hex="#3B82F6" data-copy-name="Royal 500">
+            <div class="swatch-color" style="background:#3B82F6"><span class="swatch-copy-pill">⧉</span></div>
+            <div class="swatch-meta"><p style="font-size:12px;font-weight:600">Royal 500</p><p class="font-mono" style="font-size:11px;color:var(--royal-700)">#3B82F6</p><p style="font-size:10.5px;color:var(--slate-600);margin-top:4px">Chart gradients</p></div>
+          </button>
+          <button type="button" class="swatch-card" data-copy-hex="#2563EB" data-copy-name="Royal 600">
+            <div class="swatch-color" style="background:#2563EB"><span class="swatch-copy-pill">⧉</span></div>
+            <div class="swatch-meta"><p style="font-size:12px;font-weight:600">Royal 600</p><p class="font-mono" style="font-size:11px;color:var(--royal-700)">#2563EB</p><p style="font-size:10.5px;color:var(--slate-600);margin-top:4px">Focus rings &amp; hover</p></div>
+          </button>
+          <button type="button" class="swatch-card" data-copy-hex="#1D4ED8" data-copy-name="Royal 700">
+            <div class="swatch-color" style="background:#1D4ED8"><span class="swatch-copy-pill">⧉</span></div>
+            <div class="swatch-meta"><p style="font-size:12px;font-weight:600">Royal 700</p><p class="font-mono" style="font-size:11px;color:var(--royal-700)">#1D4ED8</p><p style="font-size:10.5px;color:var(--slate-600);margin-top:4px">Primary brand CTA</p></div>
+          </button>
+          <button type="button" class="swatch-card" data-copy-hex="#1E3A8A" data-copy-name="Royal 900">
+            <div class="swatch-color" style="background:#1E3A8A"><span class="swatch-copy-pill">⧉</span></div>
+            <div class="swatch-meta"><p style="font-size:12px;font-weight:600">Royal 900</p><p class="font-mono" style="font-size:11px;color:var(--royal-700)">#1E3A8A</p><p style="font-size:10.5px;color:var(--slate-600);margin-top:4px">Hero dark anchor</p></div>
+          </button>
+        </div>
+
+        <div style="border-top:1px solid var(--slate-100);padding-top:16px">
+          <p style="font-size:12px;font-weight:600;color:var(--slate-700);margin-bottom:10px">Semantic &amp; Surface Tokens</p>
+          <div class="swatch-grid">
+            <button type="button" class="semantic-swatch-btn" data-copy-hex="#059669" data-copy-name="Success / Present"><span class="semantic-chip" style="background:#059669"></span><div><p style="font-size:11.5px;font-weight:600">Present</p><p class="font-mono" style="font-size:10.5px;color:var(--slate-600)">#059669</p></div></button>
+            <button type="button" class="semantic-swatch-btn" data-copy-hex="#DC2626" data-copy-name="Danger / Absent"><span class="semantic-chip" style="background:#DC2626"></span><div><p style="font-size:11.5px;font-weight:600">Absent</p><p class="font-mono" style="font-size:10.5px;color:var(--slate-600)">#DC2626</p></div></button>
+            <button type="button" class="semantic-swatch-btn" data-copy-hex="#D97706" data-copy-name="Warning / Leave"><span class="semantic-chip" style="background:#D97706"></span><div><p style="font-size:11.5px;font-weight:600">Leave</p><p class="font-mono" style="font-size:10.5px;color:var(--slate-600)">#D97706</p></div></button>
+            <button type="button" class="semantic-swatch-btn" data-copy-hex="#F4F7FC" data-copy-name="Canvas Background"><span class="semantic-chip" style="background:#F4F7FC"></span><div><p style="font-size:11.5px;font-weight:600">Canvas</p><p class="font-mono" style="font-size:10.5px;color:var(--slate-600)">#F4F7FC</p></div></button>
+            <button type="button" class="semantic-swatch-btn" data-copy-hex="#FFFFFF" data-copy-name="Card Surface"><span class="semantic-chip" style="background:#FFFFFF"></span><div><p style="font-size:11.5px;font-weight:600">Surface</p><p class="font-mono" style="font-size:10.5px;color:var(--slate-600)">#FFFFFF</p></div></button>
+            <button type="button" class="semantic-swatch-btn" data-copy-hex="#0F172A" data-copy-name="Primary Text"><span class="semantic-chip" style="background:#0F172A"></span><div><p style="font-size:11.5px;font-weight:600">Ink</p><p class="font-mono" style="font-size:10.5px;color:var(--slate-600)">#0F172A</p></div></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Typography Scale -->
+      <section class="card">
+        <div class="card-header" style="margin-bottom:8px">
+          <div class="card-header-info">
+            <h3 class="card-title">Typography Hierarchy</h3>
+            <p class="card-subtitle">Paired Plus Jakarta Sans (Display &amp; KPIs) with Inter (Body, Tables, Controls)</p>
+          </div>
+        </div>
+        <div class="type-row"><div><p style="font-size:12px;font-weight:600">Display H1</p><p style="font-size:11px;color:var(--slate-600)">Plus Jakarta Sans · 34px · ExtraBold</p></div><p class="font-display" style="font-size:32px;font-weight:800;letter-spacing:-0.03em">Replace manual registers with clarity.</p></div>
+        <div class="type-row"><div><p style="font-size:12px;font-weight:600">Page Title H2</p><p style="font-size:11px;color:var(--slate-600)">Plus Jakarta Sans · 22px · Bold</p></div><p class="font-display" style="font-size:22px;font-weight:700;letter-spacing:-0.02em">Admin Attendance Overview</p></div>
+        <div class="type-row"><div><p style="font-size:12px;font-weight:600">Card Title H3</p><p style="font-size:11px;color:var(--slate-600)">Plus Jakarta Sans · 15px · SemiBold</p></div><p class="font-display" style="font-size:15px;font-weight:600">Recent Attendance Activity</p></div>
+        <div class="type-row"><div><p style="font-size:12px;font-weight:600">KPI Numeric</p><p style="font-size:11px;color:var(--slate-600)">Plus Jakarta Sans · 28px · Tabular</p></div><p class="font-display tabular-nums" style="font-size:28px;font-weight:700;color:var(--royal-700)">2,480 · 89.4%</p></div>
+        <div class="type-row"><div><p style="font-size:12px;font-weight:600">Body Regular</p><p style="font-size:11px;color:var(--slate-600)">Inter · 13.5px · 1.55 LH</p></div><p style="font-size:13.5px;color:var(--slate-600);line-height:1.55">Track real-time presence, approved leaves, and low-attendance thresholds effortlessly.</p></div>
+      </section>
+
+      <!-- Buttons & Badges -->
+      <section class="grid-2">
+        <article class="card flex flex-col gap-4">
+          <div class="card-header"><div class="card-header-info"><h3 class="card-title">Buttons</h3><p class="card-subtitle">Consistent height scale, radii, and hover feedback</p></div></div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="btn btn-primary btn-md">+ Primary</button>
+            <button type="button" class="btn btn-secondary btn-md">Secondary</button>
+            <button type="button" class="btn btn-soft btn-md">Soft Royal</button>
+            <button type="button" class="btn btn-outline btn-md">Outline</button>
+            <button type="button" class="btn btn-success btn-md">Approve</button>
+            <button type="button" class="btn btn-danger btn-md">Delete</button>
+            <button type="button" class="btn btn-ghost btn-md">Ghost</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2" style="padding-top:12px;border-top:1px solid var(--slate-100)">
+            <button type="button" class="btn btn-primary btn-xs">XS</button>
+            <button type="button" class="btn btn-primary btn-sm">Small</button>
+            <button type="button" class="btn btn-primary btn-md">Medium</button>
+            <button type="button" class="btn btn-primary btn-lg">Large</button>
+            <button type="button" class="btn btn-primary btn-md" disabled>Disabled</button>
+          </div>
+        </article>
+
+        <article class="card flex flex-col gap-4">
+          <div class="card-header"><div class="card-header-info"><h3 class="card-title">Badges &amp; Avatars</h3><p class="card-subtitle">Semantic indicators for attendance &amp; standing</p></div></div>
+          <div class="flex flex-wrap gap-2">
+            <span class="badge badge-success"><span class="badge-dot"></span>Present</span>
+            <span class="badge badge-danger"><span class="badge-dot"></span>Absent</span>
+            <span class="badge badge-warning"><span class="badge-dot"></span>Approved Leave</span>
+            <span class="badge badge-royal"><span class="badge-dot"></span>CS-301 Active</span>
+            <span class="badge badge-indigo">Faculty Verified</span>
+            <span class="badge badge-neutral">Archived</span>
+          </div>
+          <div class="flex items-center gap-3" style="padding-top:12px;border-top:1px solid var(--slate-100)">
+            <div class="avatar avatar-xs avatar-royal">AS</div>
+            <div class="avatar avatar-sm avatar-emerald">MP</div>
+            <div class="avatar avatar-md avatar-indigo">ER</div>
+            <div class="avatar avatar-lg avatar-amber">SJ</div>
+            <div class="avatar avatar-xl avatar-hero">SC</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Forms & Alerts -->
+      <section class="grid-2">
+        <article class="card flex flex-col gap-4">
+          <div class="card-header"><div class="card-header-info"><h3 class="card-title">Form Controls</h3><p class="card-subtitle">Inputs and custom dropdowns with validation states</p></div></div>
+          <div class="grid-2">
+            <div class="field"><label class="field-label" for="ds-default-input">Default Input</label><input id="ds-default-input" type="email" class="input" placeholder="name@college.edu" /><p class="field-hint">Institutional domain preferred</p></div>
+            <div class="field"><label class="field-label" for="ds-err-input">Error State</label><input id="ds-err-input" type="text" class="input is-error" value="invalid-email" /><p class="field-error" role="alert">Please enter a valid email address.</p></div>
+            <div class="field">
+              <span class="field-label">Custom Dropdown</span>
+              <div id="ds-demo-select" class="custom-select" data-value="cs">
+                <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+                  <span class="select-trigger-label"><span class="select-value truncate">Computer Science</span></span>
+                  <svg class="select-chevron" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <ul class="select-menu" role="listbox">
+                  <li><button type="button" class="select-option selected" data-value="cs" role="option" aria-selected="true"><span>Computer Science</span><span class="select-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></span></button></li>
+                  <li><button type="button" class="select-option" data-value="ds" role="option" aria-selected="false"><span>Data Science</span><span class="select-check"></span></button></li>
+                  <li><button type="button" class="select-option" data-value="ec" role="option" aria-selected="false"><span>Electronics</span><span class="select-check"></span></button></li>
+                </ul>
+              </div>
+            </div>
+            <div class="field"><label class="field-label" for="ds-dis-input">Disabled Input</label><input id="ds-dis-input" type="text" class="input" value="STU-2026-001 (Locked)" disabled /></div>
+          </div>
+        </article>
+
+        <article class="card flex flex-col gap-3">
+          <div class="card-header"><div class="card-header-info"><h3 class="card-title">Feedback Banners &amp; Toasts</h3><p class="card-subtitle">Click any alert to trigger its live floating toast</p></div></div>
+          <button type="button" class="alert alert-success w-full" style="text-align:left;cursor:pointer" data-demo-toast="success" data-toast-title="Attendance submitted successfully" data-toast-desc="54 Present, 4 Absent, 2 Leave logged for CS-301."><div><strong>Attendance submitted successfully</strong><p style="font-size:11.5px;margin-top:2px">54 Present, 4 Absent, 2 Leave logged for CS-301.</p></div></button>
+          <button type="button" class="alert alert-error w-full" style="text-align:left;cursor:pointer" data-demo-toast="error" data-toast-title="Duplicate Student ID detected" data-toast-desc="STU-2026-001 already belongs to Aarav Sharma."><div><strong>Duplicate Student ID detected</strong><p style="font-size:11.5px;margin-top:2px">STU-2026-001 already belongs to Aarav Sharma.</p></div></button>
+          <button type="button" class="alert alert-warning w-full" style="text-align:left;cursor:pointer" data-demo-toast="warning" data-toast-title="3 students below 75% threshold" data-toast-desc="Automated reminder recommended before finals."><div><strong>3 students below 75% threshold</strong><p style="font-size:11.5px;margin-top:2px">Automated reminder recommended before finals.</p></div></button>
+          <button type="button" class="alert alert-info w-full" style="text-align:left;cursor:pointer" data-demo-toast="info" data-toast-title="Prototype mode active" data-toast-desc="All actions update client-side demo state only."><div><strong>Prototype mode active</strong><p style="font-size:11.5px;margin-top:2px">All actions update client-side demo state only.</p></div></button>
+        </article>
+      </section>
+    </div>
+
+    <script src="../js/icons.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/script.js"></script>
+  </body>
+</html>

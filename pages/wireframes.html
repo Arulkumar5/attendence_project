@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wireframes — AttendFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body data-page="wireframes">
+    <div id="app-shell-mount"></div>
+
+    <div id="page-content" class="hidden flex flex-col gap-5">
+      <section class="card card-lg">
+        <div class="card-header">
+          <div class="card-header-info">
+            <span class="badge badge-neutral badge-sm" style="margin-bottom:8px">Low-Fidelity Blueprints</span>
+            <h2 class="font-display" style="font-size:22px;font-weight:700;color:var(--slate-900)">Annotated Screen Wireframes</h2>
+            <p style="font-size:13px;color:var(--slate-600);margin-top:4px">
+              Structural skeleton wireframes for all 5 screens demonstrating grid alignment, visual hierarchy, and content priority.
+            </p>
+          </div>
+          <div class="card-actions">
+            <button type="button" id="wf-toggle-notes" class="btn btn-secondary btn-sm">Hide Notes</button>
+            <a id="wf-hifi-top" href="admin-dashboard.html" class="btn btn-primary btn-sm">View Hi-Fi</a>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--slate-100)">
+          <button type="button" class="wf-tab-btn" data-wf-tab="login">1. Login Page</button>
+          <button type="button" class="wf-tab-btn active" data-wf-tab="admin">2. Admin Dashboard</button>
+          <button type="button" class="wf-tab-btn" data-wf-tab="teacher">3. Teacher Dashboard</button>
+          <button type="button" class="wf-tab-btn" data-wf-tab="student">4. Student Dashboard</button>
+          <button type="button" class="wf-tab-btn" data-wf-tab="management">5. Student Management</button>
+        </div>
+      </section>
+
+      <section class="analytics-grid" style="align-items:start">
+        <article id="wf-frame-panel" class="card card-none col-span-9">
+          <div class="wf-browser-bar">
+            <div class="wf-dots"><span></span><span></span><span></span></div>
+            <span id="wf-url" class="font-mono truncate" style="font-size:11px;color:var(--slate-600)"></span>
+            <span class="font-mono" style="font-size:10px;font-weight:600;color:var(--slate-500)">LO-FI</span>
+          </div>
+          <div id="wf-canvas" class="wf-canvas bg-wireframe-dots"></div>
+        </article>
+
+        <aside id="wf-notes-panel" class="card col-span-3 flex flex-col gap-4">
+          <div>
+            <p style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--royal-700)">UX Annotations</p>
+            <h3 id="wf-note-title" class="font-display" style="font-size:16px;font-weight:700;margin-top:4px"></h3>
+            <p id="wf-note-layout" style="font-size:11.5px;color:var(--slate-600);margin-top:2px"></p>
+          </div>
+          <div id="wf-notes-list" class="flex flex-col gap-2"></div>
+          <a id="wf-hifi-side" href="admin-dashboard.html" class="btn btn-soft btn-sm btn-block">Inspect High-Fidelity UI</a>
+        </aside>
+      </section>
+    </div>
+
+    <script src="../js/icons.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/script.js"></script>
+  </body>
+</html>
