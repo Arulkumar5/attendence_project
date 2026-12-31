@@ -241,7 +241,7 @@
     getAdminDashboard: function () {
       if (Config.USE_MOCK_API) return Mock.getAdminDashboard();
       return Promise.all([
-        ApiService.get('attendance/overview'),
+        ApiService.get('attendance/summary'),
         ApiService.get('students', { limit: 500 }),
         ApiService.get('teachers'),
         ApiService.get('classes')
@@ -449,8 +449,13 @@
 
     getStudentDashboard: function (studentId) {
       if (Config.USE_MOCK_API) return Mock.getStudentDashboard(studentId);
+      var session = Storage.getSession();
+      var sessionUser = session && session.user;
       var target = (!studentId || studentId === 'me') ? 'me' : studentId;
-      return ApiService.get('attendance/student/' + encodeURIComponent(target)).then(function (data) {
+      var endpoint = (target === 'me' || (sessionUser && sessionUser.role === 'student' && sessionUser.id === target))
+        ? 'attendance/me'
+        : 'attendance/students/' + encodeURIComponent(target);
+      return ApiService.get(endpoint).then(function (data) {
         var student = mapStudent(data.student);
         var history = (data.history || []).map(function (h) {
           return {

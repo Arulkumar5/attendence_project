@@ -1,7 +1,17 @@
 .env
+.env.*
 **/.env
+**/.env.*
 .venv
 **/.venv
 .git
 __pycache__
+*.py[cod]
 .pytest_cache
+*.db
+*.sqlite3
+tests
+*.md
+Dockerfile
+.dockerignore
+.gitignore

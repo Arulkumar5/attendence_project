@@ -1,7 +1,17 @@
 .env
+.env.*
 **/.env
+**/.env.*
 .venv
 **/.venv
 .git
+.github
 __pycache__
 .pytest_cache
+backend
+docs
+*.md
+docker-compose.yml
+Dockerfile
+.dockerignore
+.gitignore
