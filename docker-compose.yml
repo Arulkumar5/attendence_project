@@ -1,0 +1,16 @@
+services:
+  frontend:
+    image: arul2007/attendflow-frontend:v1
+    build: .
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+  backend:
+    image: arul2007/attendflow-backend:v1
+    build: ./backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env
